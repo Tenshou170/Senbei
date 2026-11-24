@@ -1,5 +1,4 @@
-//! Synthetic byte fixtures shared by the local corpus harness tests and the
-//! native/WASM parity test.
+//! Synthetic byte fixtures shared by the local corpus harness tests.
 #![allow(dead_code)] // shared by several test targets; each uses a subset
 //!
 //! Everything here is generated from public format rules. No protected

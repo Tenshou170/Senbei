@@ -6,7 +6,7 @@ use crate::{Cli, Msg, Step, Term};
 
 pub(crate) fn msg(msg: &Msg) -> Cow<'static, str> {
     match msg {
-        Msg::CompanionMissing => "缺少伴生檔案：此載入器需要相符的 <input>._ 載荷。請將它放在輸入檔案所在的資料夾中，再試一次。瀏覽器版需同時加入這兩個檔案。".into(),
+        Msg::CompanionMissing => "缺少伴生檔案：此載入器需要相符的 <input>._ 載荷。請將它放在輸入檔案所在的資料夾中，再試一次。".into(),
         Msg::CompanionMismatch => "伴生檔案不相符：所提供的 ._ 載荷過短，或其標頭與載入器不同。請使用來自同一組建的伴生檔案；兩個檔案其中之一可能已損毀。".into(),
         Msg::InputTooShort { actual, required } => format!("輸入過短（至少需要 {required} 位元組，實際為 {actual} 位元組）").into(),
         Msg::NotProtected => "不是受 CrackProof 保護的檔案".into(),

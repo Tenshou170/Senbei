@@ -93,7 +93,7 @@ impl std::fmt::Display for DescriptorTable {
 #[non_exhaustive]
 pub enum UnpackError {
     #[error(
-        "Companion missing? This loader expects a matching <input>._ payload. Keep it beside the input file (or add both files in the browser) and try again."
+        "Companion missing? This loader expects a matching <input>._ payload. Keep it beside the input file and try again."
     )]
     CompanionMissing,
 

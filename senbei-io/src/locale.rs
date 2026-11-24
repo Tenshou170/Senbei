@@ -46,7 +46,7 @@ fn system() -> Option<Lang> {
 
 /// The language of the POSIX message locale. `LANGUAGE` is a GNU priority
 /// list that applies unless the locale is `C` or `POSIX`.
-#[cfg(all(not(windows), not(target_arch = "wasm32")))]
+#[cfg(not(windows))]
 fn system() -> Option<Lang> {
     let var = |name: &str| std::env::var(name).ok().filter(|value| !value.is_empty());
     let locale = var("LC_ALL")
@@ -61,12 +61,6 @@ fn system() -> Option<Lang> {
         .or_else(|| Lang::from_tag(&locale))
 }
 
-#[cfg(target_arch = "wasm32")]
-fn system() -> Option<Lang> {
-    None
-}
-
-#[cfg(any(test, not(target_arch = "wasm32")))]
 fn first_supported<'a>(tags: impl IntoIterator<Item = &'a str>) -> Option<Lang> {
     tags.into_iter()
         .filter(|tag| !tag.is_empty())

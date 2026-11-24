@@ -12,9 +12,9 @@
 //! the blob is located by content and unwrapped
 //! ([`senbei_metadata::android::extract_embedded_metadata`]).
 //!
-//! The functions in this module are native filesystem orchestration. The
-//! browser binding has no filesystem and uses the byte-level entry points in
-//! [`memory`], re-exported here.
+//! The functions in this module are native filesystem orchestration. Callers
+//! without a filesystem use the byte-level entry points in [`memory`],
+//! re-exported here.
 
 #[cfg(test)]
 mod resource_tests;

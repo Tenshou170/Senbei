@@ -230,9 +230,9 @@ fn android_samples_restore_against_goldens() {
     assert!(failures.is_empty(), "{}", failures.join("\n"));
 }
 
-/// The byte-level restore the browser binding uses must produce the bytes the
-/// path-based driver writes: the same image, the same embedded metadata, and a
-/// failure for the same inputs.
+/// The byte-level restore must produce the bytes the path-based driver writes:
+/// the same image, the same embedded metadata, and a failure for the same
+/// inputs.
 #[test]
 fn android_samples_restore_identically_in_memory() {
     let root = corpus_dir();

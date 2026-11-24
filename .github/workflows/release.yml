@@ -4,11 +4,6 @@ name: Release
 #  - cli-assets builds the Windows and Linux CLI and attaches
 #    senbei-<version>-<target>.zip (the binary, README, LICENSE, and the legal
 #    notice extracted from README.md).
-#  - deploy-web rebuilds the browser app and pushes it to Cloudflare Pages
-#    (https://senbei.pages.dev). Requires two repository secrets:
-#    CLOUDFLARE_API_TOKEN (Pages:Edit) and CLOUDFLARE_ACCOUNT_ID. The Pages
-#    project is `senbei`; direct-upload projects default to `main` as the
-#    production branch, which `--branch=main` targets.
 
 on:
   release:
@@ -56,22 +51,3 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh release upload "${{ github.event.release.tag_name }}" "stage/${{ env.package }}".* --clobber
-
-  deploy-web:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: cargo install wasm-pack --locked
-      # `-- --locked` forwards to cargo: senbei-wasm/Cargo.lock is committed on
-      # purpose, so the wasm build must be pinned by it rather than silently
-      # re-resolving (which is how it drifted out of sync with the manifest).
-      # --out-dir emits the JS/wasm package into the static frontend's web/pkg/.
-      - run: wasm-pack build --target web --release --out-dir ../web/pkg -- --locked
-        working-directory: senbei-wasm
-      - name: Stage static site
-        run: node web/tools/stage.mjs dist
-      - uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=senbei --branch=main

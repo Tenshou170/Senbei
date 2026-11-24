@@ -41,16 +41,14 @@ jobs:
       - run: cargo run --release --manifest-path fuzz/Cargo.toml --bin smoke
 
   check-portable:
-    # Build-only portability gate: non-Windows host and the wasm target the
-    # web build uses. Clippy runs here too, not just on Windows: the platform
-    # `cfg` branches (the POSIX `localtime_r` path, the non-Windows stubs) are
-    # invisible to the Windows clippy job, so without this they are never
-    # linted at all.
+    # Build-only portability gate: non-Windows host. Clippy runs here too, not
+    # just on Windows: the platform `cfg` branches (the POSIX `localtime_r`
+    # path, the non-Windows stubs) are invisible to the Windows clippy job, so
+    # without this they are never linted at all.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: cargo clippy --workspace --all-targets -- -D warnings
-      - run: cargo check --workspace --target wasm32-unknown-unknown
 
   cli:
     strategy:
@@ -85,36 +83,5 @@ jobs:
         with:
           name: ${{ env.package }}
           path: stage/
-          if-no-files-found: error
-          retention-days: 14
-
-  web:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-      - run: npm test --prefix web
-      - run: cargo install wasm-pack --locked
-      # `-- --locked` forwards to cargo: senbei-wasm/Cargo.lock is committed on
-      # purpose, so the wasm build must be pinned by it rather than silently
-      # re-resolving (which is how it drifted out of sync with the manifest).
-      # --out-dir emits the JS/wasm package into the static frontend's web/pkg/.
-      - run: wasm-pack build --target web --release --out-dir ../web/pkg -- --locked
-        working-directory: senbei-wasm
-      - name: Build Node bindings for native/WASM parity
-        run: wasm-pack build --target nodejs --release --out-dir ../target/wasm-parity/pkg -- --locked
-        working-directory: senbei-wasm
-      - name: Compare synthetic native and WASM transforms
-        run: cargo test --release -p senbei-cli --test wasm_parity
-        env:
-          SENBEI_WASM_PARITY: '1'
-      - name: Stage static site
-        run: node web/tools/stage.mjs dist
-      - uses: actions/upload-artifact@v4
-        with:
-          name: senbei-web
-          path: dist/
           if-no-files-found: error
           retention-days: 14

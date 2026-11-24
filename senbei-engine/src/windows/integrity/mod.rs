@@ -87,7 +87,7 @@ impl IntegrityReport {
     }
 }
 
-// `checked_add`, not `+`: `usize` is 32-bit on wasm32, so a header-derived
+// `checked_add`, not `+`: `usize` is 32-bit on a 32-bit target, so a header-derived
 // offset near `u32::MAX` would wrap the range and panic (`start > end`) in a
 // module documented never to panic on any input.
 fn rd_u16(d: &[u8], off: u32) -> Option<u16> {

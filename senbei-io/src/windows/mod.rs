@@ -490,11 +490,9 @@ pub fn unpack_bytes(
 }
 
 /// Like [`unpack_bytes`], but forces the EXE pipeline (no DLL-pipeline
-/// probe). This is the web app's recovery path: the DLL-first probe relies
-/// on `catch_unwind` to reject EXE-shell-layout DLLs, and panics cannot be
-/// caught on wasm — the probe traps the whole call. The web app runs each
-/// unpack in a disposable Web Worker and retries trapped DLLs with this
-/// entry point, reproducing the CLI's dll-first/exe-fallback routing.
+/// probe). The DLL-first probe relies on `catch_unwind` to reject
+/// EXE-shell-layout DLLs, so this entry point skips it for callers that
+/// already know the input is an EXE shell.
 pub fn unpack_bytes_force_exe(
     input: &[u8],
     companion: Option<&[u8]>,

@@ -6,7 +6,7 @@ use crate::{Cli, Msg, Step, Term};
 
 pub(crate) fn msg(msg: &Msg) -> Cow<'static, str> {
     match msg {
-        Msg::CompanionMissing => "コンパニオンファイルが見つかりません。このローダーには対応する<input>._ペイロードが必要です。入力ファイルと同じフォルダーに配置（ブラウザ版では両方のファイルを追加）して再試行してください。".into(),
+        Msg::CompanionMissing => "コンパニオンファイルが見つかりません。このローダーには対応する<input>._ペイロードが必要です。入力ファイルと同じフォルダーに配置して再試行してください。".into(),
         Msg::CompanionMismatch => "コンパニオンが一致しません。指定された._ペイロードが短すぎるか、ヘッダーがローダーと異なります。同じビルドのコンパニオンを使用してください (いずれかのファイルが破損している可能性があります)。".into(),
         Msg::InputTooShort { actual, required } => format!("入力が短すぎます (最低{required}バイト必要ですが、{actual}バイトです)").into(),
         Msg::NotProtected => "CrackProofで保護されたファイルではありません".into(),

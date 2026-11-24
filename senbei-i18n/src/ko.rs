@@ -6,7 +6,7 @@ use crate::{Cli, Msg, Step, Term};
 
 pub(crate) fn msg(msg: &Msg) -> Cow<'static, str> {
     match msg {
-        Msg::CompanionMissing => "컴패니언 파일이 없습니다. 이 로더에는 대응하는 <input>._ 페이로드가 필요합니다. 입력 파일과 같은 폴더에 두고(브라우저에서는 두 파일을 모두 추가하고) 다시 시도하십시오.".into(),
+        Msg::CompanionMissing => "컴패니언 파일이 없습니다. 이 로더에는 대응하는 <input>._ 페이로드가 필요합니다. 입력 파일과 같은 폴더에 두고다시 시도하십시오.".into(),
         Msg::CompanionMismatch => "컴패니언 파일이 일치하지 않습니다: 제공된 ._ 페이로드가 너무 짧거나 헤더가 로더의 헤더와 다릅니다. 동일한 빌드의 컴패니언 파일을 사용하십시오. 두 파일 중 하나가 손상되었을 수 있습니다.".into(),
         Msg::InputTooShort { actual, required } => format!(
             "입력이 너무 짧습니다 (최소 {required}바이트 필요, 실제 {actual}바이트)"

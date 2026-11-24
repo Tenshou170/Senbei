@@ -1,9 +1,9 @@
 //! Android recovery over bytes, for a front end that has no filesystem.
 //!
-//! The browser binding calls these. They run the same engines as the
+//! Callers without a filesystem use these. They run the same engines as the
 //! path-based drivers in the parent module and describe the result through the
 //! same profile helpers, so a library or a metadata blob is reported the same
-//! way whichever front end handled it.
+//! way whichever entry point handled it.
 //!
 //! Application context stays with the caller. A metadata blob is paired with a
 //! module `0x0C` only when the caller passes one, and the caller is the one

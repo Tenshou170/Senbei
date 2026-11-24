@@ -7,7 +7,7 @@ use crate::{Cli, Msg, Step, Term};
 
 pub(crate) fn msg(msg: &Msg) -> Cow<'static, str> {
     match msg {
-        Msg::CompanionMissing => "Companion missing? This loader expects a matching <input>._ payload. Keep it beside the input file (or add both files in the browser) and try again.".into(),
+        Msg::CompanionMissing => "Companion missing? This loader expects a matching <input>._ payload. Keep it beside the input file and try again.".into(),
         Msg::CompanionMismatch => "Companion doesn't match: the supplied ._ payload is too short or its header differs from the loader's. Use the companion from the same build; either file may be damaged.".into(),
         Msg::InputTooShort { actual, required } => format!("input too short (need at least {required} bytes, got {actual})").into(),
         Msg::NotProtected => "not a CrackProof-protected file".into(),

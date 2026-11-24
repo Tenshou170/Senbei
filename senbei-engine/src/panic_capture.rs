@@ -103,10 +103,6 @@ pub(crate) fn install_hook() {
                 .flatten();
             if let Some(capture) = capture {
                 capture.record(info);
-                // WebAssembly unwinding is unavailable: retain the browser's
-                // diagnostic hook before the unrecoverable trap.
-                #[cfg(target_arch = "wasm32")]
-                previous(info);
             } else {
                 previous(info);
             }

@@ -90,7 +90,7 @@ fn local_parts() -> LocalParts {
             millisecond: st.wMilliseconds as u32,
         }
     }
-    #[cfg(all(not(windows), not(target_arch = "wasm32")))]
+    #[cfg(not(windows))]
     {
         // Local wall clock via POSIX localtime_r — same semantics as Windows GetLocalTime.
         use std::time::{SystemTime, UNIX_EPOCH};
@@ -113,13 +113,6 @@ fn local_parts() -> LocalParts {
             second: tm.tm_sec as u32,
             millisecond: now.subsec_millis(),
         }
-    }
-    #[cfg(all(not(windows), target_arch = "wasm32"))]
-    {
-        // wasm has no local timezone database and SystemTime::now() panics
-        // without a JS time source. The run log is a CLI concern — the wasm
-        // build never writes one — so a fixed epoch stamp suffices.
-        utc_parts(0)
     }
 }
 

@@ -31,7 +31,6 @@ LICENSE         text eol=lf
 *.dll           binary
 *.sys           binary
 *.pdb           binary
-*.wasm          binary
 *.png           binary
 *.jpg           binary
 *.jpeg          binary
@@ -47,6 +46,3 @@ LICENSE         text eol=lf
 *.gz            binary
 *.xz            binary
 *.dat           binary
-
-# wasm-pack output is generated.
-web/pkg/**      linguist-generated=true
