@@ -422,7 +422,7 @@ dependencies = [
 
 [[package]]
 name = "senbei-cli"
-version = "1.4.0"
+version = "1.4.1"
 dependencies = [
  "anyhow",
  "senbei-engine",
@@ -437,7 +437,7 @@ dependencies = [
 
 [[package]]
 name = "senbei-crypto"
-version = "1.4.0"
+version = "1.4.1"
 dependencies = [
  "aes",
  "thiserror",
@@ -445,7 +445,7 @@ dependencies = [
 
 [[package]]
 name = "senbei-elf"
-version = "1.4.0"
+version = "1.4.1"
 dependencies = [
  "goblin",
  "thiserror",
@@ -453,7 +453,7 @@ dependencies = [
 
 [[package]]
 name = "senbei-engine"
-version = "1.4.0"
+version = "1.4.1"
 dependencies = [
  "memmap2",
  "senbei-crypto",
@@ -469,7 +469,7 @@ dependencies = [
 
 [[package]]
 name = "senbei-i18n"
-version = "1.4.0"
+version = "1.4.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -477,7 +477,7 @@ dependencies = [
 
 [[package]]
 name = "senbei-io"
-version = "1.4.0"
+version = "1.4.1"
 dependencies = [
  "anyhow",
  "indicatif",
@@ -501,7 +501,7 @@ dependencies = [
 
 [[package]]
 name = "senbei-metadata"
-version = "1.4.0"
+version = "1.4.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -510,7 +510,7 @@ dependencies = [
 
 [[package]]
 name = "senbei-pe"
-version = "1.4.0"
+version = "1.4.1"
 dependencies = [
  "thiserror",
 ]
