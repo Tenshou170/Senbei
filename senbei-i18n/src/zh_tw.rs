@@ -153,6 +153,7 @@ pub(crate) fn term(term: &Term) -> Cow<'static, str> {
         Term::NativeDll => "原生 DLL",
         Term::ManagedDll => ".NET DLL",
         Term::HeaderMagic => "標頭魔術數字",
+        Term::LegacyShellHeader => "舊版外殼標頭",
         Term::ExternalCompanionDeclaration => "宣告外部伴生檔案",
         Term::CompanionSpliced => "伴生檔案已拼接",
         Term::PrivateSection => "私有節區",

@@ -240,6 +240,7 @@ pub(crate) fn term(term: &Term) -> Cow<'static, str> {
         Term::NativeDll => "네이티브 DLL",
         Term::ManagedDll => ".NET DLL",
         Term::HeaderMagic => "헤더 매직",
+        Term::LegacyShellHeader => "레거시 셸 헤더",
         Term::ExternalCompanionDeclaration => "외부 컴패니언 파일 선언",
         Term::CompanionSpliced => "컴패니언 파일 결합됨",
         Term::PrivateSection => "전용 섹션",

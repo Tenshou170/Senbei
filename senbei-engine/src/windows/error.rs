@@ -132,6 +132,9 @@ pub enum UnpackError {
     #[error("not a CrackProof-protected file")]
     NotCrackProof,
 
+    #[error("invalid legacy shell layout: {reason}")]
+    LegacyLayoutInvalid { reason: &'static str },
+
     #[error("invalid protected PE: {issue}")]
     InvalidProtectedPe { issue: Box<Message> },
 

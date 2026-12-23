@@ -5,13 +5,14 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use walkdir::WalkDir;
 
 /// Bytes read per file for content detection. `detect` inspects the DOS/PE
-/// header and the CrackProof key table at offset 4096; its deepest read is the
-/// key-table dword at 4124 (so a candidate must be ≥ 4128 bytes) or the PE
-/// data-directory field at `e_lfanew + 252`, which is far below 8 KiB for any
-/// real PE (`e_lfanew` is a few hundred bytes). `is_metadata` needs only the
-/// first 4 bytes. An 8 KiB prefix therefore yields the same verdict as the whole
-/// file while avoiding pulling multi-gigabyte game assets into memory just to
-/// reject them — the previous 64 KiB was 8× larger than anything detect reads.
+/// header, section table, and the CrackProof key table at offset 4096 (plus
+/// the legacy shell's header signature); its deepest read is the key-table
+/// dword at 4124 (so a candidate must be ≥ 4128 bytes) or a PE field in the
+/// header/section table, which is far below 8 KiB for any real PE (`e_lfanew`
+/// is a few hundred bytes). `is_metadata` needs only the first 4 bytes. An
+/// 8 KiB prefix therefore yields the same verdict as the whole file while
+/// avoiding pulling multi-gigabyte game assets into memory just to reject
+/// them — the previous 64 KiB was 8× larger than anything detect reads.
 const DETECT_PREFIX: u64 = 8 * 1024;
 
 /// Smallest file that can possibly be a target, so anything shorter is skipped

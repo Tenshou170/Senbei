@@ -52,6 +52,9 @@ pub enum TargetFormat {
 #[serde(rename_all = "snake_case")]
 pub enum ProtectionEvidence {
     HeaderMagic,
+    /// The legacy EXE shell header layout (one executable `peC` section with
+    /// the loader stub at its tail).
+    LegacyShellHeader,
     ExternalCompanionDeclaration,
     CompanionSpliced,
     PrivateSection,

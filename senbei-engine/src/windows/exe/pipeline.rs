@@ -31,6 +31,9 @@ pub fn unpack_v(input: &[u8], verbose: bool) -> Result<Vec<u8>, UnpackError> {
 }
 
 pub(crate) fn recover_exe(input: &[u8], verbose: bool) -> Result<Vec<u8>, UnpackError> {
+    if super::super::legacy::detect(input).is_some() {
+        return super::super::catch_unpack(|| super::super::legacy::recover(input));
+    }
     // The pipeline chases offsets read out of the decrypted image; on a
     // truncated/garbled-but-detected file those run out of bounds. Trap any
     // such panic and report it as corrupt input so the library never unwinds

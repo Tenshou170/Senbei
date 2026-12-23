@@ -277,6 +277,7 @@ pub enum Term {
     ManagedDll,
     // evidence
     HeaderMagic,
+    LegacyShellHeader,
     ExternalCompanionDeclaration,
     CompanionSpliced,
     PrivateSection,
@@ -340,6 +341,7 @@ impl Term {
             "native_dll" => Term::NativeDll,
             "managed_dll" => Term::ManagedDll,
             "header_magic" => Term::HeaderMagic,
+            "legacy_shell_header" => Term::LegacyShellHeader,
             "external_companion_declaration" => Term::ExternalCompanionDeclaration,
             "companion_spliced" => Term::CompanionSpliced,
             "private_section" => Term::PrivateSection,

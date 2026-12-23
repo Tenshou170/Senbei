@@ -6,6 +6,7 @@ pub mod exe;
 mod inspect;
 pub mod integrity;
 mod layout;
+mod legacy;
 pub(crate) mod parallel;
 mod preflight;
 pub mod research;
@@ -102,6 +103,9 @@ pub enum Kind {
 pub struct Detected {
     pub kind: Kind,
     pub magic: u32,
+    /// The legacy EXE shell layout has no header-table magic; its signature is
+    /// the PE header and section layout.
+    pub legacy_shell: bool,
 }
 
 // ---------------------------------------------------------------------------
@@ -140,12 +144,25 @@ fn key_table(input: &[u8]) -> Option<[u32; 8]> {
 }
 
 /// Detect whether `input` is a CrackProof-protected binary and classify it.
-/// Returns `None` if the magic doesn't match.
+/// Returns `None` if the input matches neither the modern header-table magic
+/// nor the legacy shell header layout.
 ///
-/// Routing: `keys[1]` must be the CrackProof magic (`KONN`).
-/// The PE IMAGE_FILE_DLL characteristic distinguishes EXE vs DLL;
-/// the CLR data-directory RVA distinguishes managed from native for both.
+/// Routing: modern inputs carry the CrackProof magic (`KONN`) in `keys[1]`,
+/// while legacy inputs carry one executable `peC` section whose loader stub
+/// sits at the end of the section. The PE IMAGE_FILE_DLL characteristic
+/// distinguishes EXE vs DLL; the CLR data-directory RVA distinguishes managed
+/// from native for both.
 pub fn detect(input: &[u8]) -> Option<Detected> {
+    detect_header_magic(input).or_else(|| {
+        legacy::detect(input).map(|kind| Detected {
+            kind,
+            magic: 0,
+            legacy_shell: true,
+        })
+    })
+}
+
+fn detect_header_magic(input: &[u8]) -> Option<Detected> {
     let keys = key_table(input)?;
     let magic = keys[1];
     // Anything whose magic doesn't match is left untouched rather than
@@ -200,7 +217,11 @@ pub fn detect(input: &[u8]) -> Option<Detected> {
         (true, false) => Kind::NativeDll,
         (true, true) => Kind::ManagedDll,
     };
-    Some(Detected { kind, magic })
+    Some(Detected {
+        kind,
+        magic,
+        legacy_shell: false,
+    })
 }
 
 /// Detect the file type and dispatch to the matching pipeline.
@@ -267,7 +288,11 @@ fn inspect_detected(input: &[u8], detected: Option<Detected>) -> ProtectionProfi
         return profile;
     };
     profile.recognition = RecognitionStatus::Recognized;
-    profile.evidence.push(ProtectionEvidence::HeaderMagic);
+    profile.evidence.push(if detected.legacy_shell {
+        ProtectionEvidence::LegacyShellHeader
+    } else {
+        ProtectionEvidence::HeaderMagic
+    });
     profile.candidates = planned_routes(detected.kind);
     profile
 }

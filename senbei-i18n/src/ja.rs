@@ -155,6 +155,7 @@ pub(crate) fn term(term: &Term) -> Cow<'static, str> {
         Term::NativeDll => "ネイティブDLL",
         Term::ManagedDll => "マネージドDLL",
         Term::HeaderMagic => "ヘッダーマジック",
+        Term::LegacyShellHeader => "レガシーシェルヘッダー",
         Term::ExternalCompanionDeclaration => "外部コンパニオン宣言",
         Term::CompanionSpliced => "コンパニオン連結",
         Term::PrivateSection => "専用セクション",

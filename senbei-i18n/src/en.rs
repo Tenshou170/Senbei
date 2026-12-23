@@ -156,6 +156,7 @@ pub(crate) fn term(term: &Term) -> Cow<'static, str> {
         Term::NativeDll => "native dll",
         Term::ManagedDll => "managed dll",
         Term::HeaderMagic => "header magic",
+        Term::LegacyShellHeader => "legacy shell header",
         Term::ExternalCompanionDeclaration => "external companion declaration",
         Term::CompanionSpliced => "companion spliced",
         Term::PrivateSection => "private section",
