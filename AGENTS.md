@@ -27,6 +27,7 @@ The format crates and PE engine remain free of filesystem I/O. Native Android ex
 
 ## Hard Rules
 
+- The project must have zero GUI component, whether as a program or a web app. The CLI is the only user interface.
 - Outputs must be byte-identical to the available golden corpus. (Unless a change that's designed to break the golden corpus, in which case it must have a runtime test to check if it still runnable.)
 - Layout heuristics must trial and validate every candidate before accepting it.
 - Deterministic parallel and sequential paths must produce identical bytes.
